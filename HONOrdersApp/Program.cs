@@ -18,6 +18,9 @@ namespace HONOrdersApp
                 options.Filters.Add<ExecutionTimeFilter>();
             });
         
+            builder.Services.AddDbContext<HONOrdersDbContex>(options =>
+                options.UseSqlite("Data Source=HONOrders.db"));
+
             builder.Services.AddScoped<IOrderRepository, OrderRepository>();
             builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
@@ -36,7 +39,7 @@ namespace HONOrdersApp
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Orders}/{action=Index}/{id?}");
+                pattern: "{controller=Home}/{action=Index}/{id?}");
 
             app.Run();
         }

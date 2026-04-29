@@ -5,27 +5,23 @@ namespace HONOrdersApp.Filters
 {
     public class ExecutionTimeFilter : IActionFilter
     {
-        private Stopwatch _watch;
+        private Stopwatch? _watch;
 
         public void OnActionExecuting(ActionExecutingContext context)
         {
-            // TODO:
-            // - Start a Stopwatch before the action executes.
-            // - Store the instance in a private field.
-            // - Use high-resolution timing.
-            throw new NotImplementedException();
+            _watch = Stopwatch.StartNew();
         }
 
         public void OnActionExecuted(ActionExecutedContext context)
         {
-            // TODO:
-            // - Stop the Stopwatch after action execution.
-            // - Add a response header named "Server-Timing".
-            // - Format should be:
-            //      app;dur=<executionTimeInMilliseconds>
-            // - Do NOT throw if Stopwatch is null.
-            // - Ensure header is written correctly to HttpContext.Response.Headers.
-                throw new NotImplementedException();
+            if (_watch is null)
+            {
+                return;
+            }
+
+            _watch.Stop();
+            var duration = _watch.Elapsed.TotalMilliseconds;
+            context.HttpContext.Response.Headers["Server-Timing"] = $"app;dur={duration}";
         }
     }
 }
