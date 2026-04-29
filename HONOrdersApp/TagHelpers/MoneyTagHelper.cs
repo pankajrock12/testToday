@@ -9,7 +9,6 @@ namespace HONOrdersApp.TagHelpers
 
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
-            // TODO:
             // - Accept a decimal property named "Value".
             // - When rendered:
             //      • Replace the tag name with <span>
@@ -17,7 +16,11 @@ namespace HONOrdersApp.TagHelpers
             // - Set formatted result as tag content.
             // - Ensure no raw HTML injection occurs.
 
-            throw new NotImplementedException();
+            output.TagName = "span";
+            output.TagMode = TagMode.StartTagAndEndTag;
+            
+            var formattedValue = Value.FormatMoney();
+            output.Content.SetContent(formattedValue);
         }
     }
 }
